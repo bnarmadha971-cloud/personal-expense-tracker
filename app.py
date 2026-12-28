@@ -68,11 +68,6 @@ def delete(transaction_id):
     flash("Transaction deleted.", "success")
     return redirect(request.referrer or url_for("index"))
 
-@app.get("/healthz")
-def healthz():
-    return jsonify({"status": "ok"})
-
-
 init_db()
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT",5000)))
